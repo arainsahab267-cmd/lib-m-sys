@@ -1,0 +1,141 @@
+/* all class names start with "lib-" so they do not touch your old CSS */
+
+.lib-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 20px;
+  background: #1f2937;
+}
+.lib-nav a {
+  color: #d1d5db;
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+.lib-nav a:hover { background: #374151; }
+.lib-nav a.active { background: #4f46e5; color: #fff; }
+
+.lib-page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px 16px 50px;
+}
+.lib-title { margin-bottom: 16px; color: #111827; }
+
+.lib-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+/* buttons */
+.lib-btn, .lib-btn-small {
+  display: inline-block;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  background: #4f46e5;
+  color: #fff;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.lib-btn { padding: 10px 18px; }
+.lib-btn-small { padding: 6px 12px; margin-right: 6px; }
+.lib-btn:hover, .lib-btn-small:hover { opacity: 0.88; }
+.lib-btn:disabled, .lib-btn-small:disabled { opacity: 0.5; cursor: not-allowed; }
+.lib-btn-gray { background: #6b7280; }
+.lib-btn-red { background: #dc2626; }
+.lib-btn-green { background: #16a34a; }
+
+/* messages */
+.lib-error {
+  background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca;
+  padding: 10px 14px; border-radius: 6px; margin-bottom: 14px;
+}
+.lib-success {
+  background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0;
+  padding: 10px 14px; border-radius: 6px; margin-bottom: 14px;
+}
+.lib-loading, .lib-empty { text-align: center; color: #6b7280; padding: 24px 0; }
+
+/* dashboard cards */
+.lib-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.lib-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 22px;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+.lib-card h3 { font-size: 36px; color: #4f46e5; }
+.lib-card p { color: #6b7280; margin-top: 6px; }
+.lib-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* table */
+.lib-table-wrap { overflow-x: auto; }
+.lib-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+.lib-table th, .lib-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+  vertical-align: middle;
+}
+.lib-table th { background: #f3f4f6; color: #374151; }
+.lib-book-img { width: 60px; height: 80px; object-fit: cover; border-radius: 4px; }
+.lib-edit-input {
+  padding: 6px 10px; border: 1px solid #d1d5db; border-radius: 6px; width: 100%; max-width: 240px;
+}
+
+/* form */
+.lib-form {
+  max-width: 480px;
+  background: #fff;
+  padding: 22px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+.lib-form label { display: block; font-weight: 600; margin: 12px 0 6px; color: #374151; }
+.lib-form input, .lib-form select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 15px;
+}
+.lib-form .lib-btn { margin-top: 18px; margin-right: 8px; }
+.lib-preview { width: 110px; height: 140px; object-fit: cover; border-radius: 6px; margin-top: 10px; display: block; }
+
+/* search */
+.lib-search { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.lib-search input {
+  flex: 1; min-width: 200px; padding: 10px 12px;
+  border: 1px solid #d1d5db; border-radius: 6px; font-size: 15px;
+}
+
+/* pagination */
+.lib-pagination {
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: 6px; margin-top: 18px;
+}
+.lib-pagination button {
+  padding: 7px 13px; border: 1px solid #d1d5db; background: #fff;
+  border-radius: 6px; cursor: pointer;
+}
+.lib-pagination button.active { background: #4f46e5; color: #fff; border-color: #4f46e5; }
+.lib-pagination button:disabled { opacity: 0.5; cursor: not-allowed; }

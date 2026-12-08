@@ -1,0 +1,376 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* ================= PAGE (orange gradient) ================= */
+.page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 70px;
+  padding: 30px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ff9a1f 0%, #e06a08 50%, #b34700 100%);
+}
+
+/* peeche ke udte hue bubbles */
+.bubble {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  animation: drift 9s ease-in-out infinite;
+}
+.bubble:nth-child(1) { width: 140px; height: 140px; top: 8%;  left: 6%;  }
+.bubble:nth-child(2) { width: 90px;  height: 90px;  top: 70%; left: 12%; animation-delay: 2s; }
+.bubble:nth-child(3) { width: 200px; height: 200px; top: 60%; right: 6%; animation-delay: 4s; }
+.bubble:nth-child(4) { width: 70px;  height: 70px;  top: 12%; right: 14%; animation-delay: 1s; }
+
+/* ================= HERO (left side) ================= */
+.hero {
+  text-align: center;
+  color: #ffffff;
+  z-index: 1;
+  animation: fadeIn 0.9s ease both;
+}
+
+.hero h1 {
+  font-size: 46px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.hero h1 span {
+  display: block;
+  color: #ffe14d;
+}
+
+.hero p {
+  margin-top: 8px;
+  font-size: 16px;
+  opacity: 0.9;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.character {
+  width: 230px;
+  margin-top: 14px;
+  overflow: visible;
+}
+
+/* ================= CHARACTER ANIMATION ================= */
+.char-body {
+  animation: float 3s ease-in-out infinite;
+}
+
+.shadow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: shadowPulse 3s ease-in-out infinite;
+}
+
+.arm-wave {
+  transform-origin: 139px 124px;
+  animation: wave 1.1s ease-in-out infinite;
+}
+
+.eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 4s infinite;
+}
+
+/* ================= CARD (right side) ================= */
+.card {
+  width: 100%;
+  max-width: 400px;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 34px 30px;
+  z-index: 1;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+  animation: slideUp 0.8s ease both;
+}
+
+.subtitle {
+  font-size: 24px;
+  color: #111827;
+  margin-bottom: 6px;
+}
+
+.text {
+  font-size: 14px;
+  color: #6b7280;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+/* form ki cheezein ek ke baad ek aati hain */
+form > * {
+  animation: fadeUp 0.6s ease both;
+}
+form > *:nth-child(1) { animation-delay: 0.10s; }
+form > *:nth-child(2) { animation-delay: 0.18s; }
+form > *:nth-child(3) { animation-delay: 0.26s; }
+form > *:nth-child(4) { animation-delay: 0.34s; }
+form > *:nth-child(5) { animation-delay: 0.42s; }
+form > *:nth-child(6) { animation-delay: 0.50s; }
+form > *:nth-child(7) { animation-delay: 0.58s; }
+
+/* ================= INPUTS ================= */
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: 6px;
+}
+
+.req {
+  color: #ef4444;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  margin-bottom: 16px;
+  background: #ffffff;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 12px;
+  transition: 0.25s;
+}
+
+.field:focus-within {
+  border-color: #ff7a00;
+  box-shadow: 0 0 0 4px rgba(255, 122, 0, 0.18);
+  transform: translateY(-2px);
+}
+
+.icon {
+  font-size: 16px;
+}
+
+.field input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 14px 4px;
+  font-size: 15px;
+}
+
+.toggle {
+  border: none;
+  background: none;
+  color: #e06a08;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ================= BUTTONS ================= */
+.btn {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  background: #111827;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(224, 106, 8, 0.45);
+}
+
+/* button par chamakti hui lakeer */
+.btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transition: 0.7s;
+}
+.btn:hover::after {
+  left: 140%;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.link {
+  border: none;
+  background: none;
+  color: #e06a08;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.link:hover {
+  text-decoration: underline;
+}
+
+.switch {
+  text-align: center;
+  margin-top: 18px;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+/* ================= MESSAGES ================= */
+.alert {
+  padding: 11px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  margin-bottom: 16px;
+  animation: shake 0.4s ease;
+}
+.alert.error {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+.alert.success {
+  background: #f0fdf4;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+}
+
+/* ================= OTP PAGE ================= */
+.otp-input {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 16px;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 12px;
+  outline: none;
+  text-align: center;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 12px;
+  transition: 0.25s;
+}
+.otp-input:focus {
+  border-color: #ff7a00;
+  box-shadow: 0 0 0 4px rgba(255, 122, 0, 0.18);
+}
+
+.links {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 16px;
+}
+
+/* ================= SUCCESS SCREEN ================= */
+.center {
+  text-align: center;
+}
+
+.tick {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: #dcfce7;
+  color: #16a34a;
+  font-size: 40px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: pop 0.5s ease both;
+}
+
+/* ================= ANIMATIONS ================= */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+@keyframes shadowPulse {
+  0%, 100% { transform: scaleX(1);   opacity: 1; }
+  50%      { transform: scaleX(0.8); opacity: 0.6; }
+}
+@keyframes wave {
+  0%, 100% { transform: rotate(-125deg); }
+  50%      { transform: rotate(-165deg); }
+}
+@keyframes blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  96%           { transform: scaleY(0.1); }
+}
+@keyframes drift {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50%      { transform: translateY(-30px) scale(1.08); }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25%      { transform: translateX(-6px); }
+  75%      { transform: translateX(6px); }
+}
+@keyframes pop {
+  0%   { transform: scale(0); }
+  70%  { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 850px) {
+  .page {
+    flex-direction: column;
+    gap: 14px;
+    padding: 24px 16px;
+  }
+  .hero h1 {
+    font-size: 30px;
+  }
+  .hero h1 span {
+    display: inline;
+  }
+  .character {
+    width: 120px;
+  }
+}
+
+/* jin logon ko animation pasand nahi unke liye */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
